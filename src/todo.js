@@ -3,7 +3,7 @@ import { parseISO, isValid } from "date-fns";
 export const PRIORITIES = ["low", "medium", "high"];
 const DATE_FORMAT = /^\d{4}-\d{2}-\d{2}$/;
 
-export class Todo {
+export class Todo  {
   constructor({
     id = crypto.randomUUID(),
     title,
@@ -52,5 +52,26 @@ export class Todo {
     if (!PRIORITIES.includes(priority)) {
       throw new Error(`Unknown priority: ${priority}`);
     }
+  }
+}
+export class Project{
+  constructor({
+    id=crypto.randomUUID(),
+    name,
+    todos=[]
+  }){
+    this.id=id,
+    this.name=name.trim();
+    this.todos=todos;
+  }
+
+  addTodo(todo){
+    return this.todos.find((todo)=>todo.id===id);
+  }
+  findTodo(todo){
+    return this.todos.find((todo)=>todo.id===id);
+  }
+  deleteTodo(id){
+    this.todos=this.todos.filter((todo)=>todo.id !==id);
   }
 }
